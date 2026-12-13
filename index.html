@@ -1,325 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kenyi Reyes</title>
+  <title>Kenyi Reyes · Robotics and embedded systems</title>
+  <meta name="description" content="Kenyi Reyes De Lama, Mechatronics Engineering student at UTEC (Lima, Peru) and R&D engineer. Robotics and artificial intelligence: aerial robots, embedded control, ROS 2 and perception.">
+  <meta property="og:title" content="Kenyi Reyes · Robotics and embedded systems">
+  <meta property="og:description" content="Firefighting drone thesis, flight firmware, ROS 2, perception and control.">
+  <meta property="og:image" content="https://k23no.github.io/assets/work/blaze.jpg">
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <script src="https://kit.fontawesome.com/c8e4d183c2.js" crossorigin="anonymous"></script>
+  <script>
+    // Apply the saved theme before first paint (no flash).
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
 </head>
 
 <body>
-  <section id="about-me">
-    <nav>
-      <div class="personal__logo">Portofolio. </div>
-      <ul class="nav__link--list">
-        <li class="nav__link">
-          <a href="#about" class="
-            nav__link--anchor
-            link__hover-effect
-            link__hover-effect--black
-          ">About</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- SVG icon set (one stroke family, 24px grid). Use: <svg class="icon"><use href="#i-mail"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__name" href="#top">Kenyi Reyes</a>
+      <nav aria-label="Sections">
+        <ul class="masthead__nav">
+          <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+
+    <!-- ===================== PROFILE (sidebar) ===================== -->
+    <aside class="profile" aria-label="Profile">
+      <img class="profile__photo" src="assets/me.png" width="400" height="400" alt="Portrait of Kenyi Reyes">
+      <div class="profile__id">
+        <h1 class="profile__name">Kenyi Reyes De Lama</h1>
+        <p class="profile__role">Mechatronics Engineering, UTEC<br>R&amp;D Engineer, JW Control</p>
+      </div>
+      <ul class="profile__links">
+        <li class="profile__cv">
+          <a href="CV/CV_KenyiReyes.pdf" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>CV (PDF)
+          </a>
         </li>
-        <li class="nav__link">
-          <a href="#skills" class="
-            nav__link--anchor
-            link__hover-effect
-            link__hover-effect--black
-          ">Skills</a>
-        </li>
-        <li class="nav__link">
-          <a href="#projects" class="
-            nav__link--anchor
-            link__hover-effect
-            link__hover-effect--black
-          ">Projects</a>
-        </li>
-        <li class="nav__link">
-          <a href="#contact" class="
-            nav__link--anchor
-            link__hover-effect
-            link__hover-effect--black
-          ">Contact</a>
-        </li>
-        <li class="nav__link">
-          <a href="./CV/CV_KenyiReyes.pdf" class="
-            nav__link--anchor
-            link__hover-effect
-            link__hover-effect--black
-          " target="_blank">CV</a>
-        </li>
-        <li class="nav__link">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-            <span id="theme-icon">🌙</span>
-          </button>
-        </li>
+        <li><a href="mailto:kenyi.reyes@utec.edu.pe"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>kenyi.reyes@utec.edu.pe</a></li>
+        <li><a href="https://github.com/K23NO" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kenyireyes/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+        <li class="profile__meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Lima, Peru</li>
       </ul>
-    </nav>
+    </aside>
 
-    <div class="flex flex-1">
-      <div class="about-me__info row">
-        <div class="about-me__info--container">
-          <h1 class="about-me__info--title">
-            Hi, I'm <span class="text--purple">Kenyi Reyes</span>&nbsp;<span class="wave">👋</span>
-          </h1>
-          &nbsp;
-          <p class="about-me__info--para">
-            Hi! I'm  <strong class="text--brown">Mechatronics Engineering Student</strong> at UTEC, specializing in
-            robotics, artificial intelligence, and embedded systems. Passionate about developing innovative solutions
-            in robotic manipulation, machine learning, and space exploration technologies.
+    <main id="main" class="content">
+
+      <!-- ===================== ABOUT ===================== -->
+      <section class="about" aria-labelledby="about-title">
+        <figure class="banner">
+          <img src="assets/work/blaze.jpg" width="1200" height="600" alt="Blaze, a four-rotor firefighting drone with a depth camera on top and a twin-nozzle water lance, resting on blocks in a robotics lab" fetchpriority="high">
+          <figcaption>Blaze, my undergraduate thesis project: a tethered quadcopter that finds a fire with a depth camera and aims a water jet at it.</figcaption>
+        </figure>
+
+        <h2 id="about-title" class="visually-hidden">About</h2>
+        <p class="lead">
+          I am a Mechatronics Engineering student at
+          <a href="https://www.utec.edu.pe/" target="_blank" rel="noopener">UTEC</a> (Lima, Peru), in the top 10% of my class with a full
+          PRONABEC Beca&nbsp;18 scholarship, and I work as an R&amp;D engineer in embedded systems at JW Control.
+        </p>
+        <p>
+          I build robots from the circuit board up. For my thesis I designed the flight-controller board, wrote the flight firmware,
+          and built the ROS&nbsp;2 software, fire detection and position control of a firefighting drone.
+          I want to specialise in <strong>robotics and artificial intelligence</strong>: aerial and mobile robots that work outside the lab,
+          with state estimation, control and learned perception running on small embedded computers.
+        </p>
+        <p class="about__status">
+          I complete my last semester in 2027 and receive my bachelor's degree then; I am applying to <strong>master's programs in robotics and AI</strong>.
+        </p>
+
+        <h3 class="subhead">News</h3>
+        <ul class="news">
+          <li><time datetime="2026-11-26">Nov 2026</time><span>F450 drone (Advanced Robotics course): altitude hold with a Kalman estimator tuned to the measured ultrasound noise. <a href="#f450">More</a></span></li>
+          <li><time datetime="2026-11-19">Nov 2026</time><span>First on-board test of Blaze: my flight-controller board, a Raspberry Pi&nbsp;5 and the RealSense camera working together on the drone. <a href="#blaze">More</a></span></li>
+          <li><time datetime="2026-11-17">Nov 2026</time><span>Jaeger, a mobile robot that carries a ball on a balancing plate, completed its integrated trials. <a href="#jaeger">More</a></span></li>
+          <li><time datetime="2026-11-12">Nov 2026</time><span>Fire detector for Blaze trained on D-Fire with a scene-disjoint test split and tested with the real camera. <a href="#blaze">More</a></span></li>
+          <li><time datetime="2026-10-28">Oct 2026</time><span>Blaze flight-controller board (Rev A) passed its bench tests: PWM, RPM sensing, IMU and MAVLink. <a href="#blaze">More</a></span></li>
+        </ul>
+      </section>
+
+      <!-- ===================== RESULTS (media) ===================== -->
+      <section class="reel" aria-labelledby="reel-title">
+        <div class="section-head">
+          <h2 id="reel-title">Recent results</h2>
+          <button class="reel__toggle" type="button" aria-pressed="false" data-reel-toggle>
+            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+            <span>Pause clips</span>
+          </button>
+        </div>
+        <div class="reel__grid">
+          <figure class="clip">
+            <video muted loop playsinline preload="none" poster="media/blaze-water.jpg" width="800" height="720" aria-label="Water test of the Blaze lance outdoors"><source src="media/blaze-water.mp4" type="video/mp4"></video>
+            <figcaption>Blaze: water test of the twin-nozzle lance with the ground pump.</figcaption>
+          </figure>
+          <figure class="clip">
+            <video muted loop playsinline preload="none" poster="media/blaze-detect.jpg" width="960" height="540" aria-label="Blaze airframe pointing its lance at a fire shown on a laptop screen"><source src="media/blaze-detect.mp4" type="video/mp4"></video>
+            <figcaption>Blaze: fire detection test with the on-board camera (fire video on a screen).</figcaption>
+          </figure>
+          <figure class="clip">
+            <video muted loop playsinline preload="none" poster="media/f450-flight.jpg" width="800" height="702" aria-label="Small F450 quadcopter hovering on safety lines in a parking garage"><source src="media/f450-flight.mp4" type="video/mp4"></video>
+            <figcaption>F450: hover with my attitude and altitude controller, on safety lines.</figcaption>
+          </figure>
+          <figure class="clip">
+            <video muted loop playsinline preload="none" poster="media/blaze-sim.jpg" width="1280" height="766" aria-label="RViz and Gazebo windows showing the simulated tethered drone near a wall"><source src="media/blaze-sim.mp4" type="video/mp4"></video>
+            <figcaption>Blaze in Gazebo and RViz, with the power tether and water hose modelled.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== RESEARCH PROJECTS ===================== -->
+      <!-- To add a project: copy one <article class="entry"> ... </article> block. -->
+      <section id="research" aria-labelledby="research-title">
+        <div class="section-head"><h2 id="research-title">Research projects</h2></div>
+
+        <article class="entry entry--feature" id="blaze">
+          <header class="entry__head">
+            <h3 class="entry__title">Blaze: a tethered firefighting quadcopter</h3>
+            <p class="entry__meta">Undergraduate thesis project (Mechatronics Engineering Professional Project 2) · UTEC · 2026 · two-person team (my partner led the mechanical design)</p>
+          </header>
+          <p>
+            Power and water reach the drone through a tether from the ground; it is designed to hover at 3–5 m, find the fire and aim
+            the jet. I own the full electronics and software stack:
           </p>
-
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="about-me">
-      <h1 class="section__title">About Me</span></h1>
-      <div class="about-me__content">
-        <div class="about-me__text">
-          <p class="about-me__text--para">
-            I am a 9th-semester Mechatronics Engineering student at Universidad de Ingeniería y Tecnología (UTEC) in Lima, Peru. My academic and research focus lies at the intersection of robotics, artificial intelligence, and embedded systems, with a strong interest in space exploration applications.
-          </p>
-          <p class="about-me__text--para">
-            I have hands-on experience developing projects using ROS2, microcontrollers (ESP32, AVR, PSoC), and machine learning pipelines. My objective is to bridge the gap between high-level intelligence (computer vision, LLMs) and low-level control systems to solve real-world problems.
-          </p>
-        </div>
-        <div class="about-me__picture--mask">
-          <img src="./assets/me.png" class="about-me__picture" alt="Picture of Me!">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="container">
-      <div class="row">
-        <h1 class="section__title">My Skills</h1>
-        <div class="language__list">
-          <!-- Programación -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/coding.jpg" alt="Programming Languages" class="language__img" />
-            </figure>
-            <span class="language__name">
-              Python | C++ | C | MATLAB
-            </span>
-          </div>
-
-          <!-- Machine Learning & AI -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="https://www.gleif.org/assets/build/img/icons/ui-api.svg" alt="ML & AI" class="language__img" />
-            </figure>
-            <span class="language__name">
-              PyTorch | Scikit-learn | LLMs
-            </span>
-          </div>
-
-          <!-- Data Analysis -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/data_analisis.png" alt="Data Analysis" class="language__img" />
-            </figure>
-            <span class="language__name">
-              NumPy | Pandas | Matplotlib | Power BI
-            </span>
-          </div>
-
-          <!-- Robótica -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/robot_indus.png" alt="Robotics" class="language__img" />
-            </figure>
-            <span class="language__name">
-              ROS2 | MicroROS | URDF | Gazebo
-            </span>
-          </div>
-
-          <!-- Microcontroladores -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/microcontrolador.png" alt="Microcontrollers" class="language__img" />
-            </figure>
-            <span class="language__name">
-              ESP32 | PSoC | Atmega328P | Arduino
-            </span>
-          </div>
-
-          <!-- Diseño Mecánico -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/cad_simbol.png" alt="Mechanical Design" class="language__img" />
-            </figure>
-            <span class="language__name">
-              Fusion 360 | Inventor | CAD
-            </span>
-          </div>
-
-          <!-- PCB & Electrónica -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/placa-pcb.png" alt="PCB & Electronics" class="language__img" />
-            </figure>
-            <span class="language__name">
-              KiCad | PSoC Creator | FPGA
-            </span>
-          </div>
-
-          <!-- Automatización & Control -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/webDevelop.jpg" alt="Automation & Control" class="language__img" />
-            </figure>
-            <span class="language__name">
-              TIA Portal | Codesys | Ladder
-            </span>
-          </div>
-
-          <!-- Sistemas & Herramientas -->
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img src="assets/versiones_fondo.png" alt="Systems & Tools" class="language__img" />
-            </figure>
-            <span class="language__name">
-              Linux | Git | LaTeX | GitHub
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <h1 class="section__title">Academic & Personal Projects</h1>
-      <div class="projects__grid">
-        
-        <!-- Project 1: Robot 6DOF -->
-        <div class="project">
-          <figure class="project__img--wrapper">
-            <img src="assets/robot_6dof.jpeg" alt="6DOF Robotic Arm" class="project__img" />
+          <ul class="entry__points">
+            <li><strong>Flight controller.</strong> Designed the board around an ESP32 and wrote its firmware (ESP-IDF, C): IMU sampled at ~1&nbsp;kHz, attitude estimation, MAVLink link to the companion computer and control of the nozzle valve.</li>
+            <li><strong>On-board software.</strong> ROS&nbsp;2 Humble on a Raspberry Pi&nbsp;5: camera, perception, MAVLink bridge and ground link. Video reaches the ground station at 29.6&nbsp;fps, <span class="num">22–40&nbsp;ms</span> after capture.</li>
+            <li><strong>Fire detection.</strong> Trained YOLO26 on the D-Fire dataset. The official test set shares scenes with training, so I built a scene-disjoint split: <span class="num">mAP50&nbsp;0.689</span>, image-level recall <span class="num">0.878</span>, <span class="num">0.6%</span> false alarms. A depth check with the RealSense D435if rejects the sun as a "fire".</li>
+            <li><strong>Control and simulation.</strong> PID, sliding-mode and LQR position controllers in ROS&nbsp;2 at 50–100&nbsp;Hz, a Gazebo model with the tether and hose, and an aiming node that brings the jet within about <span class="num">1&nbsp;cm</span> of the target in simulation.</li>
+          </ul>
+          <p class="entry__status">Status, Dec 2026: bench and on-board integration tests done; tethered flight tests next.</p>
+          <figure class="entry__figure">
+            <img src="assets/work/blaze-ground-station.jpg" width="1400" height="640" loading="lazy" alt="Ground station: simulated camera view with a fire detection box on the left, drone status and operator controls on the right">
+            <figcaption>Ground station I wrote for the operator: live detections, drone state, spray mode and abort (shown with a simulated camera).</figcaption>
           </figure>
-          <div class="project__description">
-            <h3 class="project__title">6DOF Robotic Arm with ROS2</h3>
-            <p class="project__date">Fall 2025-2 | Robotics Fundamentals</p>
-            <p class="project__text">
-              Engineered a 6-Degrees-of-Freedom robotic manipulator. Developed kinematic URDF models from CAD parameters, programmed ESP32 controllers running Micro-ROS over serial/DDS protocols, and simulated trajectory control using RViz and custom kinematics solvers.
-            </p>
-            <div class="project__tags">
-              <span class="tag">ROS2</span>
-              <span class="tag">ESP32</span>
-              <span class="tag">URDF</span>
-              <span class="tag">MicroROS</span>
-              <span class="tag">Kinematics</span>
-            </div>
-            <div class="project__links">
-              <a href="https://github.com/K23NO/6dof_arm" class="project__link" target="_blank">
-                View Project →
-              </a>
-              <a href="media/Demo_FundaRobotica.mp4" class="project__link" target="_blank">
-                Watch Demo →
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Voice-Controlled HRI System -->
-        <div class="project">
-          <figure class="project__img--wrapper">
-            <img src="assets/Game_sokobanVoz.png" alt="Voice control game" class="project__img" />
+          <figure class="entry__figure entry__figure--plot">
+            <img src="assets/work/blaze-control-sim.jpg" width="1440" height="1152" loading="lazy" alt="Three stacked plots over 47 seconds of simulation: x position, altitude and pitch for PID, sliding-mode and LQR controllers, with a shaded interval where the pump is on">
+            <figcaption>Position x, altitude z and pitch in Gazebo for PID, sliding-mode (SMC) and LQR controllers; the shaded band is the pump running.</figcaption>
           </figure>
-          <div class="project__description">
-            <h3 class="project__title">Voice-Controlled HRI System</h3>
-            <p class="project__date">Fall 2025 | GIRIA UTEC</p>
-            <p class="project__text">
-              Developed a Human-Robot Interaction (HRI) system integrating Faster-Whisper for low-latency Speech-to-Text conversion and Large Language Models (LLMs) for semantic parsing of spatial and action instructions to control robotic workflows.
-            </p>
-            <div class="project__tags">
-              <span class="tag">FasterWhisper</span>
-              <span class="tag">LLM APIs</span>
-              <span class="tag">HRI</span>
-              <span class="tag">Python</span>
-              <span class="tag">NLP</span>
-            </div>
-            <a href="media/Giria_NPL_v3.mkv" class="project__link" target="_blank">Watch Demo →</a>
-          </div>
-        </div>
+        </article>
 
-        <!-- Project 3: Embedded Spirometer & BPM System -->
-        <div class="project">
-          <figure class="project__img--wrapper">
-            <img src="assets/intro_embebidos_interfaz.png" alt="Embedded System" class="project__img" />
-          </figure>
-          <div class="project__description">
-            <h3 class="project__title">Embedded Spirometer & BPM System</h3>
-            <p class="project__date">Fall 2025-1 | Embedded Systems</p>
-            <p class="project__text">
-              Co-designed a multi-processor biomedical data acquisition system utilizing ARM Cortex-M3 (PSoC 5LP) and AVR (Atmega328P) microcontrollers. Programmed bare-metal firmware in C and Assembly, implementing hardware-level I2C/UART buses for real-time sensor processing.
-            </p>
-            <div class="project__tags">
-              <span class="tag">ARM Cortex-M3</span>
-              <span class="tag">Atmega328P</span>
-              <span class="tag">Assembly</span>
-              <span class="tag">Bare-metal C</span>
-              <span class="tag">I2C</span>
-              <span class="tag">UART</span>
+        <article class="entry" id="f450">
+          <header class="entry__head">
+            <h3 class="entry__title">Attitude and altitude control of an F450 quadcopter</h3>
+            <p class="entry__meta">Advanced Robotics course · UTEC · 2026</p>
+          </header>
+          <div class="entry__split">
+            <div>
+              <p>
+                Flight software written from scratch for an ESP32-S3 with an MPU-6500 IMU, a VL53L0X time-of-flight sensor and an
+                HC-SR04 ultrasound sensor, improved over 11 tested versions:
+              </p>
+              <ul class="entry__points">
+                <li>Cascaded roll, pitch and yaw stabilisation, then altitude control.</li>
+                <li>A sliding-mode controller that can be switched on in flight.</li>
+                <li>Online identification with adaptive gains, and a Kalman altitude estimator tuned to the measured sensor noise.</li>
+                <li>On-board black box that exports each flight as CSV for analysis.</li>
+              </ul>
             </div>
-            <a href="https://github.com/K23NO/IntroSisEmbebidos.git" class="project__link" target="_blank">View Project →</a>
+            <figure class="entry__figure">
+              <img src="assets/work/f450-altitude.jpg" width="1440" height="864" loading="lazy" alt="Plot of altitude over 20 seconds: the Kalman estimate follows the ultrasound measurement while rejecting its spikes; vertical acceleration below">
+              <figcaption>Flight log, version 11: the Kalman estimate (blue) follows the ultrasound reading (grey) and ignores its spikes; vertical acceleration below.</figcaption>
+            </figure>
           </div>
-        </div>
+        </article>
 
-        <!-- Project 4: Bacterial DNA Sequence Clustering -->
-        <div class="project">
-          <figure class="project__img--wrapper">
-            <img src="assets/ADN_16srnA_mlpfi.png" alt="DNA Clustering" class="project__img" />
-          </figure>
-          <div class="project__description">
-            <h3 class="project__title">Bacterial DNA Sequence Clustering</h3>
-            <p class="project__date">Fall 2025-2 | Machine Learning</p>
-            <p class="project__text">
-              Implemented unsupervised machine learning models (DBSCAN, K-Means) to perform genetic sequence classification based on the 16S rRNA gene. Engineered feature extraction pipelines using sequence embeddings and analyzed taxonomic distributions.
-            </p>
-            <div class="project__tags">
-              <span class="tag">Python</span>
-              <span class="tag">Machine Learning</span>
-              <span class="tag">Clustering</span>
-              <span class="tag">Bioinformatics</span>
-              <span class="tag">16S rRNA</span>
+        <article class="entry" id="jaeger">
+          <header class="entry__head">
+            <h3 class="entry__title">Jaeger: carrying an unsecured load on a mobile robot</h3>
+            <p class="entry__meta">Mechatronic Systems Design · UTEC · 2026 · team of four ·
+              <a href="https://github.com/K23NO/Jaeger" target="_blank" rel="noopener">code and data</a> ·
+              <a href="https://doi.org/10.17632/638z9y6dd9.1" target="_blank" rel="noopener">parts (Mendeley Data)</a></p>
+          </header>
+          <div class="entry__split">
+            <div>
+              <p>
+                A differential-drive robot carries a ball on a two-axis balancing plate. A Raspberry Pi tracks the ball at 60&nbsp;fps and
+                sends its position over UART; an NI myRIO runs the cascaded base controller and the plate PID. We identified the motor
+                and servo models from step responses.
+              </p>
+              <p><strong>My part:</strong> the control and power electronics (including the KiCad interface board), the CAD model of the
+                robot, and the vision system on the Raspberry Pi&nbsp;3: camera setup, image filtering and the ball-detection algorithm.</p>
+              <p>In seven level-floor trials the ball never left the ±40&nbsp;mm limit, and half of the time it stayed within about ±7&nbsp;mm of the plate centre.</p>
             </div>
-            <a href="https://github.com/K23NO/Project3_16SrRNA.git" class="project__link" target="_blank">View Project →</a>
+            <figure class="entry__figure">
+              <img src="assets/work/jaeger-ball-error.jpg" width="1400" height="698" loading="lazy" alt="Box plots of ball position error in x and y over seven trials, all within plus or minus 40 millimetres">
+              <figcaption>Ball position error per trial, x and y axes.</figcaption>
+            </figure>
           </div>
-        </div>
+        </article>
 
-      </div>
-    </div>
-  </section>
-  
-  <section id="contact">
-    <h1 class="section__title">Check out my socials!</h1>
-    <br><br>
-    <div class="contact"> 
-    <a href="mailto:kenyi.reyes@utec.edu.pe">
-      <p>kenyi.reyes@utec.edu.pe</p>
-    </a>
-    <br><br>
-    <div class="socials">
-      <a href="https://github.com/K23NO"><img src="./assets/github_logo.png" alt="Github"></a>
-      &nbsp
-      &nbsp
-      <a href="https://www.instagram.com/2k3n0_r/"><img src="./assets/inst_logo.png" alt="Instagram"></a>
-      &nbsp
-      &nbsp
-      <a href="https://twitter.com/2K3n0_r"><img src="./assets/X_logo.jpeg" alt="Twitter"></a>
-      <br><br>
-    </div>
+        <article class="entry" id="arm">
+          <header class="entry__head">
+            <h3 class="entry__title">6-DOF robotic arm with ROS 2 and micro-ROS</h3>
+            <p class="entry__meta">Robotics Fundamentals · UTEC · 2025 ·
+              <a href="https://github.com/K23NO/6dof_arm" target="_blank" rel="noopener">code</a> ·
+              <a href="media/arm-6dof-demo.mp4" target="_blank" rel="noopener">demo video</a></p>
+          </header>
+          <div class="entry__split">
+            <div>
+              <p>
+                Built a 6-degree-of-freedom arm and wrote its URDF from the Fusion 360 model. An ESP32 runs micro-ROS over serial so the
+                joints follow ROS&nbsp;2 commands, and RViz shows the forward kinematics and planned trajectories.
+              </p>
+            </div>
+            <figure class="entry__figure">
+              <img src="assets/robot_6dof.jpeg" loading="lazy" alt="The 6-DOF robotic arm">
+            </figure>
+          </div>
+        </article>
+
+        <article class="entry" id="sokoban">
+          <header class="entry__head">
+            <h3 class="entry__title">Voice control with speech recognition and a local LLM</h3>
+            <p class="entry__meta">GIRIA research group · UTEC · 2025 ·
+              <a href="https://github.com/K23NO/PLN_LLM_GAME" target="_blank" rel="noopener">code</a> ·
+              <a href="media/voice-sokoban-demo.mp4" target="_blank" rel="noopener">demo video</a></p>
+          </header>
+          <div class="entry__split">
+            <div>
+              <p>
+                A test bed for spoken commands to robots: Faster-Whisper transcribes Spanish speech on the GPU, and a local Llama&nbsp;3.2
+                model (Ollama) turns free-form orders into structured JSON actions for an agent in a Sokoban world, with BFS and A* planners.
+              </p>
+            </div>
+            <figure class="entry__figure">
+              <img src="assets/Game_sokobanVoz.png" loading="lazy" alt="Sokoban game window controlled by voice">
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================== EXPERIENCE ===================== -->
+      <section id="experience" aria-labelledby="experience-title">
+        <div class="section-head"><h2 id="experience-title">Experience</h2></div>
+
+        <article class="entry">
+          <header class="entry__head entry__head--row">
+            <h3 class="entry__title">R&amp;D Engineer, Embedded Systems · JW Control</h3>
+            <p class="entry__when">2025 – present</p>
+          </header>
+          <p class="entry__meta">Lima, Peru · industrial controllers (PLCs) built on the ESP32 · joined as a pre-professional intern</p>
+          <ul class="entry__points">
+            <li>Develop the firmware and Arduino libraries of the JWPLC Basic: Ethernet (W5500) and Wi-Fi, Modbus RTU/TCP, web panel and MQTT (<a href="https://github.com/JW-Control/platform-jwplc" target="_blank" rel="noopener">platform-jwplc</a>).</li>
+            <li>Port OpenPLC to the JWPLC so it can be programmed in Ladder, including an HMI designer for its TFT display.</li>
+            <li>Develop <a href="https://github.com/JW-Control/jwplc-sim" target="_blank" rel="noopener">JWPLC Sim</a>, a desktop simulator that compiles the real firmware for the PC with deterministic virtual time and register-level peripheral models.</li>
+            <li>Develop <a href="https://github.com/JW-Control/JW-Modbus-Tool" target="_blank" rel="noopener">JW Modbus Tool</a> for Modbus testing and diagnostics, and test the hardware.</li>
+            <li>Built an encrypted, signed over-the-air update system for about 550 deployed devices, and found a TCP buffer overflow that broke updates on Ethernet units.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <header class="entry__head entry__head--row">
+            <h3 class="entry__title">Electronics team · NOVA Aerospace (UTEC student team)</h3>
+            <p class="entry__when">Sep 2024 – Sep 2025</p>
+          </header>
+          <ul class="entry__points">
+            <li>Brought up the GPS (NEO-6M) and its NMEA parser, and laid out the PCB of the team's CubeSat.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <header class="entry__head entry__head--row">
+            <h3 class="entry__title">Academic mentor · PRONABEC "Talentos en Acción"</h3>
+            <p class="entry__when">Sep – Dec 2025</p>
+          </header>
+          <ul class="entry__points">
+            <li>Tutored scholarship students in mathematics and numerical methods.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ===================== MORE PROJECTS (compact) ===================== -->
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head"><h2 id="projects-title">More projects</h2></div>
+        <ul class="minis">
+          <li class="mini">
+              <h3 class="mini__title"><a href="https://github.com/K23NO/IntroSisEmbebidos" target="_blank" rel="noopener">Two-processor spirometer and pulse monitor</a></h3>
+              <p class="mini__meta">Embedded Systems · 2025</p>
+              <p>PSoC 5LP (ARM Cortex-M3) and ATmega328P talking over I²C and UART; bare-metal C and assembly for airflow and MAX30102 sensors.</p>
+          </li>
+          <li class="mini">
+              <h3 class="mini__title"><a href="https://github.com/K23NO/Project3_16SrRNA" target="_blank" rel="noopener">Clustering bacterial DNA (16S rRNA)</a></h3>
+              <p class="mini__meta">Machine Learning · 2025</p>
+              <p>Unsupervised grouping of gene sequences with K-means and DBSCAN on sequence embeddings, compared against taxonomy.</p>
+          </li>
+          <li class="mini">
+              <h3 class="mini__title"><a href="https://github.com/K23NO/interfaz_movie_p2" target="_blank" rel="noopener">Movie clustering from visual features</a></h3>
+              <p class="mini__meta">Machine Learning · 2025</p>
+              <p>Visual features extracted with computer vision, clustered with K-means and DBSCAN, explored in a Streamlit recommender.</p>
+          </li>
+          <li class="mini">
+              <h3 class="mini__title"><a href="https://github.com/K23NO/usedCars_prediction_CA2" target="_blank" rel="noopener">Used-car price prediction</a></h3>
+              <p class="mini__meta">Machine Learning · 2025</p>
+              <p>Linear, polynomial, ridge, lasso and elastic-net regression with 5-fold cross-validation, served in Streamlit.</p>
+          </li>
+          <li class="mini">
+              <h3 class="mini__title"><a href="https://github.com/K23NO/ML_Basic" target="_blank" rel="noopener">Rainfall prediction for Chosica, Lima</a></h3>
+              <p class="mini__meta">Numerical Methods · 2024</p>
+              <p>Multiple linear regression on historical temperature, humidity and wind data (MATLAB).</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===================== EDUCATION ===================== -->
+      <section id="education" aria-labelledby="education-title">
+        <div class="section-head"><h2 id="education-title">Education</h2></div>
+        <article class="entry">
+          <header class="entry__head entry__head--row">
+            <h3 class="entry__title">B.Eng. Mechatronics Engineering · UTEC, Lima</h3>
+            <p class="entry__when">2022 – 2027 (expected)</p>
+          </header>
+          <p class="entry__meta">Top 10% of class · PRONABEC Beca 18 full scholarship · 9th of 10 semesters completed · bachelor's degree (Bachiller) on completion in 2027; professional engineering title after the thesis defence</p>
+          <p class="entry__meta">UTEC specialisation certificates in progress, both completed in 2027: <strong>Advanced Robotics</strong> (remaining: Autonomous Robotics) and <strong>Artificial Intelligence</strong> (remaining: Computer Vision and Pattern Recognition; Planning and Decision-Making in AI).</p>
+          <dl class="courses">
+            <dt>Deep Learning <span>2026</span></dt>
+            <dd>CNNs, LSTMs, attention and Transformers, self-supervised learning, teacher–student distillation, VAEs, GANs and diffusion models, LLM fine-tuning with QLoRA, graph neural networks, reinforcement learning.</dd>
+            <dt>Advanced Robotics <span>2026</span></dt>
+            <dd>Quadrotor dynamics, attitude and altitude control, state estimation (F450 project above).</dd>
+            <dt>Mechatronic Systems Design <span>2026</span></dt>
+            <dd>System integration, plant identification, embedded control (Jaeger, above).</dd>
+            <dt>Robotics Fundamentals <span>2025</span></dt>
+            <dd>Kinematics, URDF, ROS&nbsp;2 (6-DOF arm, above).</dd>
+            <dt>Control and automation <span>2025</span></dt>
+            <dd>Automatic Control, Process Control, Hydraulic and Pneumatic Systems.</dd>
+            <dt>Machine Learning · Embedded Systems <span>2025</span></dt>
+            <dd>Supervised and unsupervised learning; microcontrollers, buses and real-time firmware.</dd>
+          </dl>
+        </article>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="section-head"><h2 id="skills-title">Skills</h2></div>
+        <p class="skills__note">What I have used in the projects above, grouped by area.</p>
+        <dl class="skills">
+          <dt>Robotics &amp; control</dt>
+          <dd>ROS&nbsp;2 (Humble), micro-ROS, MAVLink, URDF, Gazebo, RViz · PID, LQR, sliding-mode control, Kalman filtering, system identification, kinematics</dd>
+          <dt>Embedded &amp; electronics</dt>
+          <dd>C/C++ on ESP32 (ESP-IDF, Arduino), PSoC 5LP, ATmega328P (bare-metal C, AVR assembly), FPGA (VHDL, Basys&nbsp;3) · I²C, SPI, UART, Ethernet (W5500), Modbus RTU/TCP · PCB design in KiCad</dd>
+          <dt>Perception &amp; ML</dt>
+          <dd>Python, PyTorch, Ultralytics YOLO, OpenCV, Intel RealSense, scikit-learn · speech and language models (Faster-Whisper, Llama via Ollama)</dd>
+          <dt>Software &amp; tools</dt>
+          <dd>Python, C++, MATLAB/Simulink, LabVIEW (myRIO) · Linux (Ubuntu), Docker, Git, Qt, LaTeX</dd>
+          <dt>Industrial automation</dt>
+          <dd>OpenPLC, TIA Portal, CODESYS · Ladder, GRAFCET, Structured Text</dd>
+          <dt>Mechanical design</dt>
+          <dd>Fusion 360, Autodesk Inventor</dd>
+          <dt>Languages</dt>
+          <dd>Spanish (native), English (B1, TOEFL)</dd>
+        </dl>
+
+        <h3 class="subhead">Certificates</h3>
+        <ul class="certs">
+          <li>Introduction to Transformers, LLMs and RL · UNI–PIT · 2026</li>
+          <li>Building Intelligent Agents with LLMs · UNI–PIT · 2026</li>
+          <li>Robot Programming with ROS · UNI–PIT · 2025</li>
+          <li>PCB Design and Manufacturing · UNI–PIT · 2025</li>
+          <li>Artificial Intelligence Fundamentals · IBM · 2025</li>
+          <li>Intro to Machine Learning · Kaggle · 2025</li>
+          <li>Hardware Design with FPGA · IEEE · 2023</li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>Contact: <a href="mailto:kenyi.reyes@utec.edu.pe">kenyi.reyes@utec.edu.pe</a> · <a href="CV/CV_KenyiReyes.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+        <p class="footer__small">Last updated December 2026.</p>
+      </footer>
+    </main>
   </div>
-  </section>
+
   <script src="./script.js"></script>
 </body>
 </html>
